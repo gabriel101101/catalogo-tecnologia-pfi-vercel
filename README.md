@@ -1,81 +1,150 @@
-# Proyecto Node.js - API REST
+# Catálogo Tecnológico - API REST
 
 ## Descripción
 
-Proyecto creado en Node js que utiliza una API externa para 'crear', 'eliminar' y 'consultar' productos.
+Proyecto final desarrollado con Node.js y Express para la creación de una API REST que permite gestionar un catálogo de productos tecnológicos.
+
+La API utiliza Firebase Firestore como base de datos y JSON Web Token (JWT) para proteger las operaciones de creación y eliminación de productos.
+
+El proyecto está desplegado en Vercel y permite realizar consultas y operaciones mediante solicitudes HTTP.
 
 ## Tecnologías utilizadas
 
-* Node.js
-* JavaScript
-* Fetch API
-* API REST
-* Git y GitHub
+- Node.js
+- JavaScript
+- Express
+- Firebase Firestore
+- Firebase SDK
+- JSON Web Token (JWT)
+- dotenv
+- CORS
+- Git y GitHub
+- Vercel
 
-## Requisitos
-* Tener instalado Node.js.
-* Disponer de conexión a Internet para comunicarse con la API.
+## Base de datos
 
-## API utilizada
-**Platzi Fake Store API**
+Se utiliza Firebase Firestore para almacenar los productos.
 
-* Documentación: https://fakeapi.platzi.com/
-* URL base: https://api.escuelajs.co/api/v1/
+Cada producto contiene los siguientes campos:
 
-## Instalación
+- `nombre`: nombre del producto.
+- `precio`: precio del producto.
+- `categoria`: categoría a la que pertenece.
+- `descripcion`: descripción del producto.
 
-1. Descargar o clonar el repositorio.
-2. Abrir una terminal en la carpeta del proyecto.
-3. Ejecutar los comandos desde esa ubicación.
+## URL de la API
 
-Si el proyecto contiene un archivo `package.json` con el script `start` configurado, no es necesario agregar dependencias para utilizar `fetch` en versiones modernas de Node.js.
+**API desplegada en Vercel:**
 
-## Funciones - Metodos - Comandos(consola)
+https://catalogo-tecnologia-pfi-vercel.vercel.app/
 
-### GET - Consultar productos
-Permite obtener todos los productos disponibles:
-```bash
-npm run start GET products
+## Endpoints disponibles
+
+### GET - Obtener todos los productos
+
+Permite consultar todos los productos registrados en Firestore.
+
+```http
+GET /api/products
 ```
 
-También permite consultar un producto específico mediante su ID:
-```bash
-npm run start GET products/15
+### GET - Obtener producto por ID
+
+Permite consultar un producto específico mediante su identificador.
+
+```http
+GET /api/products/:id
+```
+
+### GET - Filtrar productos por categoría
+
+Permite obtener los productos pertenecientes a una categoría determinada.
+
+```http
+GET /api/products?category=perifericos
+```
+
+### POST - Iniciar sesión
+
+Permite autenticarse y obtener un token JWT para realizar operaciones protegidas.
+
+```http
+POST /auth/login
 ```
 
 ### POST - Crear un producto
-Permite enviar los datos de un producto nuevo a la API:
-```bash
-npm run start POST products "Nombre producto" 500 "caracterista - descripcion"
+
+Permite agregar un nuevo producto a Firestore. Requiere autenticación mediante JWT.
+
+```http
+POST /api/products/create
 ```
 
-Los datos enviados son:
+Ejemplo del cuerpo de la solicitud:
 
-* Título: Nombre producto
-* Precio: 500
-* Descripción: caracterista - descripcion
-
-La API procesa la solicitud y devuelve una respuesta con los datos del producto.
+```json
+{
+  "nombre": "Mouse inalámbrico",
+  "precio": 18000,
+  "categoria": "perifericos",
+  "descripcion": "Mouse inalámbrico USB"
+}
+```
 
 ### DELETE - Eliminar un producto
-Permite solicitar la eliminación de un producto mediante su ID:
+
+Permite eliminar un producto mediante su ID. Requiere autenticación mediante JWT.
+
+```http
+DELETE /api/products/:id
+```
+
+## Autenticación y seguridad
+
+Las operaciones de creación y eliminación están protegidas mediante JSON Web Token (JWT).
+
+Para acceder a estas operaciones se debe enviar el token en el encabezado HTTP:
+
+```http
+Authorization: Bearer TOKEN
+```
+
+Las credenciales y configuraciones de Firebase y JWT se administran mediante variables de entorno.
+
+## Instalación y ejecución local
+
+1. Clonar el repositorio.
+2. Instalar las dependencias:
+
 ```bash
-npm run start DELETE products/2
+npm install
 ```
 
-En este ejemplo se solicita eliminar el producto con ID `2`.
+3. Configurar las variables de entorno necesarias en un archivo `.env`.
+4. Iniciar el servidor en modo desarrollo:
 
+```bash
+npm run dev
+```
 
-**Nota:** el resultado depende de la disponibilidad y el comportamiento de la API externa.
+El servidor se ejecutará localmente en:
 
-## Estructura del proyecto
 ```text
-Proyecto-Nodejs/
-├── index.js
-├── package.json
-├── package-lock.json
-└── README.md
+http://localhost:3000
 ```
+
+## Manejo de errores
+
+La API contempla respuestas HTTP para distintos escenarios:
+
+- `200`: solicitud procesada correctamente.
+- `201`: producto creado correctamente.
+- `400`: datos de entrada inválidos.
+- `401`: falta el token de autenticación.
+- `403`: token inválido o expirado.
+- `404`: recurso o producto no encontrado.
+- `500`: error interno del servidor.
 
 ## Autor
+
 Gabriel Rodriguez
