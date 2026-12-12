@@ -164,6 +164,15 @@ La API contempla respuestas HTTP para distintos escenarios:
 - `404`: recurso o producto no encontrado.
 - `500`: error interno del servidor.
 
+## Herramienta de Prueba
+
+Harramienta externa que sirve para probar las solicitudes a la API.
+
+```http
+https://hoppscotch.io/
+```
+
+
 ## Autor
 
 Gabriel Rodriguez
