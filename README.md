@@ -164,6 +164,19 @@ La API contempla respuestas HTTP para distintos escenarios:
 - `404`: recurso o producto no encontrado.
 - `500`: error interno del servidor.
 
+## Herramienta para probar la API
+
+Para realizar pruebas de los endpoints se puede utilizar **[Hoppscotch](https://hoppscotch.io/)**, una herramienta web que permite enviar solicitudes HTTP y visualizar las respuestas de la API.
+
+No requiere instalación. Se puede utilizar directamente desde el navegador.
+
+**Pasos para probar la API:**
+1. Ingresar a [Hoppscotch](https://hoppscotch.io/).
+2. Configurar el método HTTP correspondiente (GET, POST o DELETE).
+3. Ingresar la URL del endpoint.
+4. Para las operaciones protegidas, obtener previamente un token JWT mediante el login y enviarlo en el encabezado `Authorization` con el formato `Bearer TU_TOKEN`.
+5. Enviar la solicitud y verificar la respuesta.
+
 
 ## Autor
 
