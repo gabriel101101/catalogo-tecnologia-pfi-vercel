@@ -166,7 +166,7 @@ La API contempla respuestas HTTP para distintos escenarios:
 
 ## Herramienta de Prueba
 
-Harramienta externa que sirve para probar las solicitudes a la API.
+Harramienta externa que sirve para probar solicitudes a la API.
 
 ```http
 https://hoppscotch.io/
