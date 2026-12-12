@@ -82,6 +82,14 @@ Permite autenticarse y obtener un token JWT para realizar operaciones protegidas
 ```http
 POST /auth/login
 ```
+Ejemplo del cuerpo de la solicitud:
+
+```json
+{
+  "email": "admin@gmail.com",
+  "password": "123456"
+}
+```
 
 ### POST - Crear un producto
 
