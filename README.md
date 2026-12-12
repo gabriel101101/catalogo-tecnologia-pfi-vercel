@@ -38,7 +38,7 @@ Cada producto contiene los siguientes campos:
 
 https://catalogo-tecnologia-pfi-vercel.vercel.app/
 
-## Credenciales de Prueba (token: JWT).
+## Credenciales de Prueba (token: JWT)
 
 Email:
 ```
