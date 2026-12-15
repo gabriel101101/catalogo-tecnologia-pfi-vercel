@@ -8,11 +8,6 @@ import authRouter from "./src/routes/auth.routes.js";
 
 const app = express();
 
-//const PORT = 3000;
-//app.use(express.json());
-
-
-
 // Configuración de CORS
 app.use(cors({
     origin: "*"
@@ -20,6 +15,9 @@ app.use(cors({
 
 // Lectura de JSON
 app.use(bodyParser.json());
+
+// Servir archivos del frontend
+app.use(express.static("public"));
 
 // Registro de solicitudes
 app.use((req, res, next) => {

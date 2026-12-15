@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Documentación interactiva de Tech Catalog API">
+
+    <title>Tech Catalog API | Documentación</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="contenedor">
+
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Tech Catalog</h2>
+                <span>API DOCUMENTATION</span>
+            </div>
+
+            <nav class="menu">
+
+                <p class="menu-titulo">GENERAL</p>
+
+                <a href="#inicio" class="menu-link activo">
+                    Inicio
+                </a>
+
+                <a href="#introduccion" class="menu-link">
+                    Introducción
+                </a>
+
+                <a href="#autenticacion" class="menu-link">
+                    Autenticación
+                </a>
+
+                <p class="menu-titulo">ENDPOINTS</p>
+
+                <a href="#productos" class="menu-link">
+                    Productos
+                </a>
+
+                <a href="#login" class="menu-link">
+                    Iniciar sesión
+                </a>
+
+                <p class="menu-titulo">HERRAMIENTAS</p>
+
+                <a href="#probador" class="menu-link">
+                    Probador de API
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>API REST</span>
+                <span>Node.js + Express</span>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="contenido">
+
+            <!-- ENCABEZADO -->
+            <header class="encabezado">
+
+                <div>
+                    <span class="etiqueta">DOCUMENTACIÓN</span>
+                    <h1>Tech Catalog API</h1>
+                </div>
+
+                <span class="estado-api">
+                    API REST
+                </span>
+
+            </header>
+
+
+            <!-- INICIO -->
+            <section id="inicio" class="seccion">
+
+                <h2>Bienvenido a Tech Catalog API</h2>
+
+                <p>
+                    API REST desarrollada con Node.js y Express
+                    para administrar un catálogo de productos tecnológicos.
+                </p>
+
+                <div class="tarjetas">
+
+                    <article class="tarjeta">
+                        <h3>Productos</h3>
+                        <p>Consultar, buscar, crear y eliminar productos.</p>
+                    </article>
+
+                    <article class="tarjeta">
+                        <h3>Autenticación</h3>
+                        <p>Protección de operaciones mediante tokens JWT.</p>
+                    </article>
+
+                    <article class="tarjeta">
+                        <h3>Base de datos</h3>
+                        <p>Almacenamiento de información mediante Firebase.</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- INTRODUCCIÓN -->
+            <section id="introduccion" class="seccion">
+
+                <h2>Introducción</h2>
+
+                <p>
+                    Esta API permite gestionar un catálogo tecnológico
+                    mediante solicitudes HTTP.
+                </p>
+
+                <h3>URL base</h3>
+
+                <pre><code>https://catalogo-tecnologia-pfi-vercel.vercel.app</code></pre>
+
+                <p>
+                    Todas las respuestas de la API se devuelven
+                    en formato JSON.
+                </p>
+
+            </section>
+
+
+            <!-- AUTENTICACIÓN -->
+            <section id="autenticacion" class="seccion">
+
+                <h2>Autenticación</h2>
+
+                <p>
+                    Algunas operaciones requieren un token JWT
+                    obtenido mediante el endpoint de inicio de sesión.
+                </p>
+
+                <p>
+                    El token debe enviarse en el encabezado Authorization
+                    utilizando el esquema Bearer.
+                </p>
+
+                <pre><code>Authorization: Bearer TU_TOKEN</code></pre>
+
+            </section>
+
+
+            <!-- PRODUCTOS -->
+            
+<section id="productos" class="seccion">
+
+    <h2>Endpoints de productos</h2>
+
+    <p>
+        Operaciones disponibles para consultar y administrar
+        los productos del catálogo.
+    </p>
+
+    <!-- GET TODOS LOS PRODUCTOS -->
+    <article class="endpoint">
+
+        <div class="endpoint-titulo">
+            <span class="metodo get">GET</span>
+            <code>/api/products</code>
+        </div>
+
+        <p>Obtiene todos los productos registrados.</p>
+
+        <h3>Parámetros opcionales</h3>
+
+        <p>
+            <strong>category:</strong> permite filtrar los productos
+            por categoría.
+        </p>
+
+        <pre><code>GET /api/products?category=Notebooks</code></pre>
+
+        <h3>Respuesta exitosa: 200 OK</h3>
+
+        <pre><code>{
+        "message": "Productos encontrados",
+        "data": []
+        }</code></pre>
+
+    </article>
+
+
+    <!-- GET PRODUCTO POR ID -->
+    <article class="endpoint">
+
+        <div class="endpoint-titulo">
+            <span class="metodo get">GET</span>
+            <code>/api/products/:id</code>
+        </div>
+
+        <p>Obtiene un producto específico mediante su ID.</p>
+
+        <h3>Parámetro requerido</h3>
+
+        <p><strong>id:</strong> identificador del producto en Firestore.</p>
+
+        <h3>Respuesta exitosa: 200 OK</h3>
+
+        <pre><code>{
+        "message": "Producto encontrado",
+        "data": {}
+        }</code></pre>
+
+        <h3>Posibles errores</h3>
+
+        <p>404 - Producto no encontrado.</p>
+
+    </article>
+
+
+    <!-- POST CREAR PRODUCTO -->
+    <article class="endpoint">
+
+        <div class="endpoint-titulo">
+            <span class="metodo post">POST</span>
+            <code>/api/products/create</code>
+        </div>
+
+        <p>Crea un nuevo producto en el catálogo.</p>
+
+        <h3>Autenticación</h3>
+
+        <p>Requiere un token JWT válido.</p>
+
+        <h3>Body (JSON)</h3>
+
+        <pre><code>{
+        "nombre": "Notebook Lenovo",
+        "precio": 850000,
+        "categoria": "Notebooks",
+        "descripcion": "Notebook con 16 GB de RAM"
+        }</code></pre>
+
+        <h3>Respuesta exitosa: 201 Created</h3>
+
+        <pre><code>{
+        "message": "Producto creado correctamente",
+        "data": {}
+        }</code></pre>
+
+        <h3>Posibles errores</h3>
+
+        <p>
+            400 - Datos incorrectos o incompletos.<br>
+            401 - Token no proporcionado.<br>
+            403 - Token inválido o expirado.
+        </p>
+
+    </article>
+
+
+    <!-- DELETE ELIMINAR PRODUCTO -->
+    <article class="endpoint">
+
+        <div class="endpoint-titulo">
+            <span class="metodo delete">DELETE</span>
+            <code>/api/products/:id</code>
+        </div>
+
+        <p>Elimina un producto mediante su ID.</p>
+
+        <h3>Autenticación</h3>
+
+        <p>Requiere un token JWT válido.</p>
+
+        <h3>Respuesta exitosa: 200 OK</h3>
+
+        <pre><code>{
+        "message": "Producto eliminado correctamente",
+        "data": "ID_DEL_PRODUCTO"
+        }</code></pre>
+
+        <h3>Posibles errores</h3>
+
+        <p>
+            401 - Token no proporcionado.<br>
+            403 - Token inválido o expirado.<br>
+            404 - Producto no encontrado.
+        </p>
+
+    </article>
+
+</section>
+
+
+
+            <!-- LOGIN -->
+            
+<section id="login" class="seccion">
+
+    <h2>Inicio de sesión</h2>
+
+    <p>
+        Este endpoint permite autenticar un usuario y obtener
+        un token JWT para acceder a las operaciones protegidas.
+    </p>
+
+    <article class="endpoint">
+
+        <div class="endpoint-titulo">
+            <span class="metodo post">POST</span>
+            <code>/auth/login</code>
+        </div>
+
+        <p>Autentica al usuario mediante sus credenciales.</p>
+
+        <h3>Body (JSON)</h3>
+
+        <pre><code>{
+        "email": "admin@gmail.com",
+        "password": "TU_CONTRASEÑA"
+        }</code></pre>
+
+        <h3>Respuesta exitosa: 200 OK</h3>
+
+        <pre><code>{
+        "message": "Autenticación exitosa",
+        "token": "JWT_GENERADO"
+        }</code></pre>
+
+        <h3>Posibles errores</h3>
+
+        <p>
+            400 - El email y la contraseña son obligatorios.<br>
+            401 - Email o contraseña incorrectos.
+        </p>
+
+    </article>
+
+    <h3>¿Cómo utilizar el token?</h3>
+
+    <p>
+        Una vez obtenido el token, debe enviarse en el encabezado
+        Authorization para ejecutar las operaciones protegidas.
+    </p>
+
+    <pre><code>Authorization: Bearer JWT_GENERADO</code></pre>
+
+    <p>
+        El token es necesario para crear y eliminar productos.
+        Si no se proporciona o no es válido, la API devuelve
+        un error de autenticación.
+    </p>
+
+</section>
+
+
+
+            <!-- PROBADOR -->
+            
+<section id="probador" class="seccion">
+
+    <h2>Probador de API</h2>
+
+    <p>
+        Ejecutá solicitudes HTTP directamente contra Tech Catalog API
+        y visualizá las respuestas del servidor.
+    </p>
+
+    <div class="probador">
+
+        <!-- SELECCIÓN DE ENDPOINT -->
+        <div class="campo">
+            <label for="endpointSelect">Seleccionar operación</label>
+
+            <select id="endpointSelect">
+                <option value="GET|/api/products">
+                    GET - Obtener todos los productos
+                </option>
+
+                <option value="GET|/api/products/:id">
+                    GET - Buscar producto por ID
+                </option>
+
+                <option value="POST|/auth/login">
+                    POST - Iniciar sesión
+                </option>
+
+                <option value="POST|/api/products/create">
+                    POST - Crear producto
+                </option>
+
+                <option value="DELETE|/api/products/:id">
+                    DELETE - Eliminar producto
+                </option>
+            </select>
+        </div>
+
+
+        <!-- URL -->
+        <div class="campo">
+            <label for="rutaInput">Ruta de la solicitud</label>
+
+            <div class="grupo-ruta">
+
+                <span id="metodoSeleccionado" class="metodo get">
+                    GET
+                </span>
+
+                <input
+                    type="text"
+                    id="rutaInput"
+                    value="/api/products"
+                    placeholder="/api/products"
+                >
+
+            </div>
+        </div>
+
+
+        <!-- BODY -->
+        <div class="campo">
+            <label for="bodyInput">Body (JSON)</label>
+
+            <textarea
+                id="bodyInput"
+                rows="8"
+                placeholder='{
+                "nombre": "Notebook Lenovo",
+                "precio": 850000,
+                "categoria": "Notebooks",
+                "descripcion": "Notebook con 16 GB de RAM"
+                }'></textarea>
+
+            <small>
+                Utilizá JSON solamente para las solicitudes POST.
+            </small>
+        </div>
+
+
+        <!-- TOKEN -->
+        <div class="campo">
+
+            <label for="tokenInput">Token JWT</label>
+
+            <input
+                type="password"
+                id="tokenInput"
+                placeholder="Pegá aquí tu token JWT"
+            >
+
+            <small>
+                Se completa automáticamente después de iniciar sesión.
+            </small>
+
+        </div>
+
+
+        <!-- BOTONES -->
+        <div class="acciones-probador">
+
+            <button id="ejecutarBtn" class="btn-ejecutar">
+                Ejecutar solicitud
+            </button>
+
+            <button id="limpiarBtn" class="btn-limpiar">
+                Limpiar respuesta
+            </button>
+
+        </div>
+
+
+        <!-- RESPUESTA -->
+        <div class="respuesta-container">
+
+            <div class="respuesta-header">
+
+                <h3>Respuesta del servidor</h3>
+
+                <span id="estadoRespuesta">
+                    Sin solicitudes
+                </span>
+
+            </div>
+
+            <pre id="respuestaOutput"><code>La respuesta de la API aparecerá aquí...</code></pre>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+            <!-- PIE DE PÁGINA -->
+            <footer class="footer">
+
+                <p>Tech Catalog API | Documentación</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
